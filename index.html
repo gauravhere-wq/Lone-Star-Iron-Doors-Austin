@@ -25,6 +25,8 @@
 </head>
 <body>
 
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
   <!-- ============================================================
        NAVIGATION
   ============================================================ -->
@@ -33,7 +35,7 @@
       <img src="images/logo_white.png" width="1114" height="1177" alt="Capitol Iron Doors" class="nav-logo-img"/>
     </a>
 
-    <ul class="nav-links">
+    <ul class="nav-links" id="primary-navigation">
       <li><a href="#home">Home</a></li>
       <li><a href="#doors">Doors</a></li>
       <li><a href="#knobs">Finishes</a></li>
@@ -44,13 +46,14 @@
       <li><a href="#contact" class="nav-cta">Contact</a></li>
     </ul>
 
-    <button class="hamburger" data-action="toggle-menu" aria-label="Toggle menu">
+    <button class="hamburger" data-action="toggle-menu" aria-label="Open navigation menu" aria-controls="primary-navigation" aria-expanded="false">
       <span></span>
       <span></span>
       <span></span>
     </button>
   </nav>
 
+  <main id="main-content" tabindex="-1">
 
   <!-- ============================================================
        HERO
@@ -109,8 +112,8 @@
 
       <!-- Tab Buttons -->
       <div class="door-tabs">
-        <button class="door-tab active" data-door-tab="single">Single Doors</button>
-        <button class="door-tab" data-door-tab="double">Double Doors</button>
+        <button type="button" class="door-tab active" data-door-tab="single" aria-pressed="true">Single Doors</button>
+        <button type="button" class="door-tab" data-door-tab="double" aria-pressed="false">Double Doors</button>
       </div>
 
       <!-- Single Doors Panel -->
@@ -984,6 +987,7 @@
     </div><!-- /section-inner -->
   </section>
 
+  </main>
 
   <!-- ============================================================
        FOOTER

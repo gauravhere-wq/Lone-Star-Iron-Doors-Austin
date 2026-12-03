@@ -81,6 +81,27 @@ img {
   display: block;
 }
 
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -48px;
+  left: 16px;
+  z-index: 101;
+  padding: 8px 12px;
+  background: var(--gold);
+  color: var(--dark);
+  text-decoration: none;
+  transition: top var(--transition-fast);
+}
+
+.skip-link:focus-visible {
+  top: 8px;
+}
+
 
 /* ============================================================
    3. TYPOGRAPHY UTILITIES
@@ -1547,9 +1568,27 @@ footer {
   .calc-options { gap: 8px; }
 }
 @media (max-width: 600px) {
-  .calc-options--handles { grid-template-columns: repeat(4, 1fr); }
+  .calc-options--handles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
   .calc-options { flex-direction: column; }
   .calc-option { min-width: unset; flex-direction: row; text-align: left; }
+  .calc-option--handle {
+    min-width: 0;
+    padding: 10px 8px;
+    flex-direction: column;
+    text-align: center;
+  }
+  .calc-option--handle:last-child {
+    grid-column: 1 / -1;
+    width: calc(50% - 5px);
+    justify-self: center;
+  }
+  .calc-option--handle img {
+    height: 96px;
+    object-fit: contain;
+  }
   .calc-finish-img { width: 48px; height: 48px; }
 }
 
@@ -1605,4 +1644,21 @@ footer {
   font-weight: 300;
   letter-spacing: 0.06em;
   color: rgba(255, 255, 255, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .fade-up {
+    opacity: 1;
+    transform: none;
+  }
 }

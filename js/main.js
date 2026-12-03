@@ -25,11 +25,13 @@ function showDoorTab(type, clickedBtn) {
   // Remove active from all tab buttons
   document.querySelectorAll('.door-tab').forEach(tab => {
     tab.classList.remove('active');
+    tab.setAttribute('aria-pressed', 'false');
   });
 
   // Show the selected panel and mark button active
   document.getElementById('panel-' + type).classList.add('active');
   clickedBtn.classList.add('active');
+  clickedBtn.setAttribute('aria-pressed', 'true');
 }
 
 
@@ -63,11 +65,19 @@ function openMenu() {
     borderBottom: '1px solid rgba(201,169,110,0.2)',
     zIndex:       '99',
   });
+  setMenuButtonState(true);
 }
 
 function closeMenu() {
   const navLinks = document.querySelector('.nav-links');
   navLinks.style.display = 'none';
+  setMenuButtonState(false);
+}
+
+function setMenuButtonState(isOpen) {
+  const menuButton = document.querySelector('.hamburger');
+  menuButton.setAttribute('aria-expanded', String(isOpen));
+  menuButton.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
 }
 
 // Close menu when any nav link is clicked (smooth scroll to section)
@@ -84,6 +94,7 @@ window.addEventListener('resize', () => {
   if (window.innerWidth > 900) {
     const navLinks = document.querySelector('.nav-links');
     navLinks.removeAttribute('style'); // restore CSS control
+    setMenuButtonState(false);
   }
 });
 
@@ -469,6 +480,15 @@ document.addEventListener('change', event => {
 });
 
 document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    const navLinks = document.querySelector('.nav-links');
+    if (window.innerWidth <= 900 && navLinks.style.display === 'flex') {
+      closeMenu();
+      document.querySelector('.hamburger').focus();
+    }
+    return;
+  }
+
   if (!(event.target instanceof Element)) return;
   if (event.key !== 'Enter' && event.key !== ' ') return;
 
