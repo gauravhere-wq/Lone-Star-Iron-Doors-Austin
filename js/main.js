@@ -158,11 +158,17 @@ async function submitForm() {
     return;
   }
 
+  const fieldLimits = { fname: 80, lname: 80, email: 254, phone: 32, message: 5000 };
+  if (Object.entries(fieldLimits).some(([field, limit]) => fields[field].length > limit)) {
+    showFormMessage('error', 'Please shorten one or more fields and try again.');
+    return;
+  }
+
   // --- Formspree payload: _replyto sets reply-to, _subject sets inbox subject ---
   const payload = {
     ...fields,
     _replyto: fields.email,
-    _subject: `New website inquiry from ${fields.fname} ${fields.lname}`.trim(),
+    _subject: 'New website inquiry',
   };
 
   // --- Show loading state ---
@@ -216,13 +222,16 @@ function isValidEmail(email) {
 }
 
 // Helper: Show a success or error message below the form
-function showFormMessage(type, text) {
+function showFormMessage(type, text, buttonId = 'submitBtn', messageId = 'form-message') {
   // Remove any existing message
-  const existing = document.getElementById('form-message');
+  const existing = document.getElementById(messageId);
   if (existing) existing.remove();
 
   const msg = document.createElement('p');
-  msg.id = 'form-message';
+  msg.id = messageId;
+  msg.setAttribute('role', type === 'success' ? 'status' : 'alert');
+  msg.setAttribute('aria-live', type === 'success' ? 'polite' : 'assertive');
+  msg.setAttribute('aria-atomic', 'true');
   msg.textContent = text;
   msg.style.cssText = `
     margin-top: 16px;
@@ -234,7 +243,7 @@ function showFormMessage(type, text) {
     color: ${type === 'success' ? '#5a524a' : '#c0392b'};
   `;
 
-  document.getElementById('submitBtn').after(msg);
+  document.getElementById(buttonId).after(msg);
 
   // Auto-remove after 6 seconds
   setTimeout(() => msg.remove(), 6000);
@@ -247,6 +256,87 @@ function clearForm() {
   });
   document.getElementById('doortype').value = '';
   document.getElementById('design').value = '';
+}
+
+async function submitReview() {
+  const fields = {
+    displayName: document.getElementById('reviewDisplayName').value.trim(),
+    location: document.getElementById('reviewLocation').value.trim(),
+    rating: document.getElementById('reviewRating').value,
+    email: document.getElementById('reviewEmail').value.trim(),
+    review: document.getElementById('reviewText').value.trim(),
+    consent: document.getElementById('reviewConsent').checked,
+    honeypot: document.getElementById('reviewWebsite').value.trim(),
+  };
+  const showReviewMessage = (type, text) =>
+    showFormMessage(type, text, 'reviewSubmitBtn', 'review-form-message');
+
+  if (fields.honeypot) {
+    showReviewMessage('error', 'Unable to submit this review. Please try again.');
+    return;
+  }
+  if (fields.displayName.length < 2 || fields.displayName.length > 80) {
+    showReviewMessage('error', 'Please enter a display name between 2 and 80 characters.');
+    return;
+  }
+  if (fields.location.length > 80 || fields.email.length > 254 || fields.review.length > 2000) {
+    showReviewMessage('error', 'Please shorten one or more fields and try again.');
+    return;
+  }
+  if (fields.email && !isValidEmail(fields.email)) {
+    showReviewMessage('error', 'Please enter a valid email address or leave it blank.');
+    return;
+  }
+  if (!['1', '2', '3', '4', '5'].includes(fields.rating)) {
+    showReviewMessage('error', 'Please select a star rating.');
+    return;
+  }
+  if (fields.review.length < 20) {
+    showReviewMessage('error', 'Please write a review of at least 20 characters.');
+    return;
+  }
+  if (!fields.consent) {
+    showReviewMessage('error', 'Please confirm whether your review may be published if approved.');
+    return;
+  }
+
+  const payload = {
+    submission_type: 'Customer review — pending approval',
+    display_name: fields.displayName,
+    location: fields.location,
+    rating: `${fields.rating} out of 5`,
+    review: fields.review,
+    publication_consent: 'Granted if approved',
+    _gotcha: fields.honeypot,
+    _subject: 'New customer review — approval required',
+  };
+  if (fields.email) {
+    payload.email = fields.email;
+    payload._replyto = fields.email;
+  }
+
+  const btn = document.getElementById('reviewSubmitBtn');
+  btn.disabled = true;
+  btn.textContent = 'Sending…';
+
+  try {
+    const response = await fetch('https://formspree.io/f/xwvwrekv', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) throw new Error('Review submission failed');
+
+    document.getElementById('reviewForm').reset();
+    showReviewMessage('success', 'Thank you. Your review was received and will appear only if approved.');
+  } catch (err) {
+    showReviewMessage('error', 'We could not submit your review. Please try again later or contact us.');
+    console.error('Review submission error:', err);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Submit Review for Approval →';
+  }
 }
 
 
@@ -282,7 +372,7 @@ sections.forEach(section => sectionObserver.observe(section));
    Tracks selections and updates live price total
 ============================================================ */
 const calcState = {
-  type:   { price: 2800, label: 'Single Door' },
+  type:   { price: 3400, label: 'Single Door' },
   finish: { price: 0,    label: 'Matte Black' },
   handle: { price: 0,    label: 'Classic' },
   addons: {}
@@ -291,10 +381,14 @@ const calcState = {
 function selectOption(el, group, value, price) {
   // Remove selected from all siblings in same group
   el.closest('.calc-options').querySelectorAll('.calc-option')
-    .forEach(opt => opt.classList.remove('selected'));
+    .forEach(opt => {
+      opt.classList.remove('selected');
+      opt.setAttribute('aria-pressed', 'false');
+    });
 
   // Mark this one selected
   el.classList.add('selected');
+  el.setAttribute('aria-pressed', 'true');
 
   // Update state
   calcState[group] = {
@@ -329,3 +423,58 @@ function updateCalcTotal() {
     setTimeout(() => el.style.color = 'var(--gold)', 250);
   }
 }
+
+document.addEventListener('click', event => {
+  if (!(event.target instanceof Element)) return;
+
+  const menuButton = event.target.closest('[data-action="toggle-menu"]');
+  if (menuButton) {
+    toggleMenu();
+    return;
+  }
+
+  const doorTab = event.target.closest('[data-door-tab]');
+  if (doorTab) {
+    showDoorTab(doorTab.dataset.doorTab, doorTab);
+    return;
+  }
+
+  const calcOption = event.target.closest('[data-calc-group]');
+  if (calcOption) {
+    const { calcGroup, calcValue, calcPrice } = calcOption.dataset;
+    if (calcGroup && calcValue && calcPrice !== undefined) {
+      selectOption(calcOption, calcGroup, calcValue, Number(calcPrice));
+    }
+    return;
+  }
+
+  if (event.target.closest('[data-action="submit-form"]')) {
+    submitForm();
+  }
+});
+
+document.addEventListener('submit', event => {
+  if (!(event.target instanceof HTMLFormElement) || event.target.id !== 'reviewForm') return;
+  event.preventDefault();
+  submitReview();
+});
+
+document.addEventListener('change', event => {
+  if (!(event.target instanceof HTMLInputElement)) return;
+
+  const { addon, addonPrice } = event.target.dataset;
+  if (addon && addonPrice !== undefined) {
+    toggleAddon(addon, Number(addonPrice));
+  }
+});
+
+document.addEventListener('keydown', event => {
+  if (!(event.target instanceof Element)) return;
+  if (event.key !== 'Enter' && event.key !== ' ') return;
+
+  const calcOption = event.target.closest('[data-calc-group]');
+  if (calcOption) {
+    event.preventDefault();
+    calcOption.click();
+  }
+});

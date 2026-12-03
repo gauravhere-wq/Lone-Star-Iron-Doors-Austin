@@ -1135,6 +1135,55 @@ select {
   margin-top: 2px;
 }
 
+.review-submission {
+  margin-top: 32px;
+  padding: 32px;
+  background: #fff;
+  border-top: 3px solid var(--gold);
+}
+.review-submission-title {
+  margin-bottom: 8px;
+  color: var(--dark);
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 400;
+}
+.review-submission-intro,
+.review-submission-note {
+  color: var(--mid);
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.7;
+}
+.review-submission-note {
+  margin: 8px 0 24px;
+}
+.review-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 8px;
+}
+.review-consent input {
+  width: auto;
+  flex: 0 0 auto;
+  margin: 2px 0 0;
+}
+.review-consent label {
+  color: var(--mid);
+  font-size: 12px;
+  letter-spacing: normal;
+  line-height: 1.6;
+  text-transform: none;
+}
+.review-honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 
 /* ============================================================
    13. FOOTER

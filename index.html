@@ -30,7 +30,7 @@
   ============================================================ -->
   <nav id="main-nav">
     <a href="#home" class="nav-logo">
-      <img src="images/logo_white.png" alt="Capitol Iron Doors" class="nav-logo-img"/>
+      <img src="images/logo_white.png" width="1114" height="1177" alt="Capitol Iron Doors" class="nav-logo-img"/>
     </a>
 
     <ul class="nav-links">
@@ -44,7 +44,7 @@
       <li><a href="#contact" class="nav-cta">Contact</a></li>
     </ul>
 
-    <button class="hamburger" onclick="toggleMenu()" aria-label="Toggle menu">
+    <button class="hamburger" data-action="toggle-menu" aria-label="Toggle menu">
       <span></span>
       <span></span>
       <span></span>
@@ -88,8 +88,8 @@
     <div class="hero-right">
       <div class="hero-overlay"></div>
       <div class="hero-image-grid">
-        <img src="images/hero1.jpg" alt="Capitol Iron Doors — Classic double iron door installed in Texas stone home" class="hero-img"/>
-        <img src="images/img_1237.jpg" alt="Capitol Iron Doors — Ornamental scroll double iron door" class="hero-img"/>
+        <img src="images/hero1.jpg" width="900" height="1200" alt="Capitol Iron Doors — Classic double iron door installed in Texas stone home" class="hero-img"/>
+        <img src="images/img_1237.jpg" width="900" height="1200" alt="Capitol Iron Doors — Ornamental scroll double iron door" class="hero-img"/>
       </div>
       <div class="hero-vert-text">Capitol Iron Doors — Est. Texas</div>
     </div>
@@ -109,8 +109,8 @@
 
       <!-- Tab Buttons -->
       <div class="door-tabs">
-        <button class="door-tab active" onclick="showDoorTab('single', this)">Single Doors</button>
-        <button class="door-tab" onclick="showDoorTab('double', this)">Double Doors</button>
+        <button class="door-tab active" data-door-tab="single">Single Doors</button>
+        <button class="door-tab" data-door-tab="double">Double Doors</button>
       </div>
 
       <!-- Single Doors Panel -->
@@ -118,7 +118,7 @@
         <div class="doors-grid">
 
           <div class="door-card fade-up">
-            <div class="door-card-img"><img src="images/single_elm.jpg" alt="Elm Single Door"/></div>
+            <div class="door-card-img"><img src="images/single_elm.png" width="768" height="768" alt="Elm Single Door"/></div>
             <div class="door-card-body">
               <div class="door-card-name">Elm</div>
               <div class="door-card-type">Single · Modern</div>
@@ -127,7 +127,7 @@
           </div>
 
           <div class="door-card fade-up">
-            <div class="door-card-img"><img src="images/single_bamboo.jpg" alt="Bamboo Single Door"/></div>
+            <div class="door-card-img"><img src="images/single_bamboo.png" width="768" height="768" alt="Bamboo Single Door"/></div>
             <div class="door-card-body">
               <div class="door-card-name">Bamboo</div>
               <div class="door-card-type">Single · Contemporary</div>
@@ -136,7 +136,7 @@
           </div>
 
           <div class="door-card fade-up">
-            <div class="door-card-img"><img src="images/single_birch.jpg" alt="Birch Single Door"/></div>
+            <div class="door-card-img"><img src="images/single_birch.png" width="768" height="768" alt="Birch Single Door"/></div>
             <div class="door-card-body">
               <div class="door-card-name">Birch</div>
               <div class="door-card-type">Single · Classic</div>
@@ -145,7 +145,7 @@
           </div>
 
           <div class="door-card fade-up">
-            <div class="door-card-img"><img src="images/single_willow.jpg" alt="Willow Single Door"/></div>
+            <div class="door-card-img"><img src="images/single_willow.png" width="768" height="768" alt="Willow Single Door"/></div>
             <div class="door-card-body">
               <div class="door-card-name">Willow</div>
               <div class="door-card-type">Single · Modern</div>
@@ -154,7 +154,7 @@
           </div>
 
           <div class="door-card fade-up">
-            <div class="door-card-img"><img src="images/single_olive.jpg" alt="Olive Single Door"/></div>
+            <div class="door-card-img"><img src="images/single_olive.png" width="768" height="768" alt="Olive Single Door"/></div>
             <div class="door-card-body">
               <div class="door-card-name">Olive</div>
               <div class="door-card-type">Single · Minimalist</div>
@@ -163,7 +163,7 @@
           </div>
 
           <div class="door-card fade-up">
-            <div class="door-card-img"><img src="images/single_magnolia.jpg" alt="Magnolia Single Door"/></div>
+            <div class="door-card-img"><img src="images/single_magnolia.png" width="768" height="768" alt="Magnolia Single Door"/></div>
             <div class="door-card-body">
               <div class="door-card-name">Magnolia</div>
               <div class="door-card-type">Single · Arched</div>
@@ -172,7 +172,7 @@
           </div>
 
           <div class="door-card fade-up">
-            <div class="door-card-img"><img src="images/single_lily.jpg" alt="Lily Single Door"/></div>
+            <div class="door-card-img"><img src="images/IMG_4333.JPEG" width="768" height="1444" alt="Lily Single Door"/></div>
             <div class="door-card-body">
               <div class="door-card-name">Lily</div>
               <div class="door-card-type">Single · Contemporary</div>
@@ -181,7 +181,7 @@
           </div>
 
           <div class="door-card fade-up">
-            <div class="door-card-img"><img src="images/single_cosmos.jpg" alt="Cosmos Single Door"/></div>
+            <div class="door-card-img"><img src="images/single_cosmos.png" width="768" height="768" alt="Cosmos Single Door"/></div>
             <div class="door-card-body">
               <div class="door-card-name">Cosmos</div>
               <div class="door-card-type">Single · Modern</div>
@@ -190,7 +190,7 @@
           </div>
 
           <div class="door-card fade-up">
-            <div class="door-card-img"><img src="images/single_begonia.jpg" alt="Begonia Single Door"/></div>
+            <div class="door-card-img"><img src="images/IMG_4332.JPEG" width="768" height="1471" alt="Begonia Single Door"/></div>
             <div class="door-card-body">
               <div class="door-card-name">Begonia</div>
               <div class="door-card-type">Single · Grid</div>
@@ -199,7 +199,7 @@
           </div>
 
           <div class="door-card fade-up">
-            <div class="door-card-img"><img src="images/single_aspen.jpg" alt="Aspen Single Door"/></div>
+            <div class="door-card-img"><img src="images/IMG_4331.JPEG" width="768" height="1414" alt="Aspen Single Door"/></div>
             <div class="door-card-body">
               <div class="door-card-name">Aspen</div>
               <div class="door-card-type">Single · Texas Star</div>
@@ -208,7 +208,7 @@
           </div>
 
           <div class="door-card fade-up">
-            <div class="door-card-img"><img src="images/single_cypress.jpg" alt="Cypress Single Door"/></div>
+            <div class="door-card-img"><img src="images/IMG_4330.JPEG" width="768" height="1397" alt="Cypress Single Door"/></div>
             <div class="door-card-body">
               <div class="door-card-name">Cypress</div>
               <div class="door-card-type">Single · Ornamental</div>
@@ -225,7 +225,7 @@
         <div class="doors-grid">
 
           <div class="door-card fade-up">
-            <div class="door-card-img"><img src="images/double_basil.jpg" alt="Basil Double Door"/></div>
+            <div class="door-card-img"><img src="images/IMG_4315.JPEG" width="768" height="1401" alt="Basil Double Door"/></div>
             <div class="door-card-body">
               <div class="door-card-name">Basil</div>
               <div class="door-card-type">Double · Industrial</div>
@@ -234,7 +234,7 @@
           </div>
 
           <div class="door-card fade-up">
-            <div class="door-card-img"><img src="images/double_willow.jpg" alt="Willow Double Door"/></div>
+            <div class="door-card-img"><img src="images/IMG_4316.JPEG" width="768" height="1364" alt="Willow Double Door"/></div>
             <div class="door-card-body">
               <div class="door-card-name">Willow</div>
               <div class="door-card-type">Double · Modern Grid</div>
@@ -243,7 +243,7 @@
           </div>
 
           <div class="door-card fade-up">
-            <div class="door-card-img"><img src="images/double_oak.jpg" alt="Oak Double Door"/></div>
+            <div class="door-card-img"><img src="images/IMG_4317.JPEG" width="768" height="1444" alt="Oak Double Door"/></div>
             <div class="door-card-body">
               <div class="door-card-name">Oak</div>
               <div class="door-card-type">Double · Ornamental</div>
@@ -252,7 +252,7 @@
           </div>
 
           <div class="door-card fade-up">
-            <div class="door-card-img"><img src="images/double_olive.jpg" alt="Olive Double Door"/></div>
+            <div class="door-card-img"><img src="images/IMG_4318.JPEG" width="768" height="1444" alt="Olive Double Door"/></div>
             <div class="door-card-body">
               <div class="door-card-name">Olive</div>
               <div class="door-card-type">Double · Minimalist</div>
@@ -261,7 +261,7 @@
           </div>
 
           <div class="door-card fade-up">
-            <div class="door-card-img"><img src="images/double_lily.jpg" alt="Lily Double Door"/></div>
+            <div class="door-card-img"><img src="images/IMG_4319.JPEG" width="768" height="1464" alt="Lily Double Door"/></div>
             <div class="door-card-body">
               <div class="door-card-name">Lily</div>
               <div class="door-card-type">Double · French Grid</div>
@@ -270,7 +270,7 @@
           </div>
 
           <div class="door-card fade-up">
-            <div class="door-card-img"><img src="images/double_daisy.jpg" alt="Daisy Double Door"/></div>
+            <div class="door-card-img"><img src="images/IMG_4320.JPEG" width="768" height="1417" alt="Daisy Double Door"/></div>
             <div class="door-card-body">
               <div class="door-card-name">Daisy</div>
               <div class="door-card-type">Double · Modern</div>
@@ -279,7 +279,7 @@
           </div>
 
           <div class="door-card fade-up">
-            <div class="door-card-img"><img src="images/double_aspen.jpg" alt="Aspen Double Door"/></div>
+            <div class="door-card-img"><img src="images/IMG_4321.JPEG" width="768" height="1444" alt="Aspen Double Door"/></div>
             <div class="door-card-body">
               <div class="door-card-name">Aspen</div>
               <div class="door-card-type">Double · Texas Star</div>
@@ -288,7 +288,7 @@
           </div>
 
           <div class="door-card fade-up">
-            <div class="door-card-img"><img src="images/double_birch.jpg" alt="Birch Double Door"/></div>
+            <div class="door-card-img"><img src="images/IMG_4322.JPEG" width="768" height="1463" alt="Birch Double Door"/></div>
             <div class="door-card-body">
               <div class="door-card-name">Birch</div>
               <div class="door-card-type">Double · Cross Pattern</div>
@@ -297,7 +297,7 @@
           </div>
 
           <div class="door-card fade-up">
-            <div class="door-card-img"><img src="images/double_cosmos.jpg" alt="Cosmos Double Door"/></div>
+            <div class="door-card-img"><img src="images/IMG_4323.JPEG" width="768" height="1467" alt="Cosmos Double Door"/></div>
             <div class="door-card-body">
               <div class="door-card-name">Cosmos</div>
               <div class="door-card-type">Double · Modern Grid</div>
@@ -306,7 +306,7 @@
           </div>
 
           <div class="door-card fade-up">
-            <div class="door-card-img"><img src="images/double_rosemary.jpg" alt="Rosemary Double Door"/></div>
+            <div class="door-card-img"><img src="images/IMG_4324.JPEG" width="768" height="1444" alt="Rosemary Double Door"/></div>
             <div class="door-card-body">
               <div class="door-card-name">Rosemary</div>
               <div class="door-card-type">Double · Arched</div>
@@ -315,7 +315,7 @@
           </div>
 
           <div class="door-card fade-up">
-            <div class="door-card-img"><img src="images/double_cherry.jpg" alt="Cherry Double Door"/></div>
+            <div class="door-card-img"><img src="images/IMG_4325.JPEG" width="768" height="1375" alt="Cherry Double Door"/></div>
             <div class="door-card-body">
               <div class="door-card-name">Cherry</div>
               <div class="door-card-type">Double · 8-Panel</div>
@@ -324,7 +324,7 @@
           </div>
 
           <div class="door-card fade-up">
-            <div class="door-card-img"><img src="images/double_begonia.jpg" alt="Begonia Double Door"/></div>
+            <div class="door-card-img"><img src="images/IMG_4328.JPEG" width="768" height="1039" alt="Begonia Double Door"/></div>
             <div class="door-card-body">
               <div class="door-card-name">Begonia</div>
               <div class="door-card-type">Double · Grid</div>
@@ -333,7 +333,7 @@
           </div>
 
           <div class="door-card fade-up">
-            <div class="door-card-img"><img src="images/double_olive_kickplate.jpg" alt="Olive Kickplate Double Door"/></div>
+            <div class="door-card-img"><img src="images/IMG_4326.JPEG" width="768" height="1423" alt="Olive Kickplate Double Door"/></div>
             <div class="door-card-body">
               <div class="door-card-name">Olive Kickplate</div>
               <div class="door-card-type">Double · Minimalist</div>
@@ -364,21 +364,21 @@
         <!-- Finish Swatches -->
         <div class="finishes-swatches fade-up">
           <div class="swatch-item">
-            <img src="images/finish_black.jpg" alt="Matte Black finish" class="swatch-img"/>
+            <img src="images/finish_black.png" width="768" height="768" alt="Matte Black finish" class="swatch-img"/>
             <div class="swatch-info">
               <div class="swatch-name">Matte Black</div>
               <div class="swatch-desc">Our most popular finish. Timeless, dramatic, and pairs with any architectural style.</div>
             </div>
           </div>
           <div class="swatch-item">
-            <img src="images/finish_copper.jpg" alt="Copper Patina finish" class="swatch-img"/>
+            <img src="images/finish_copper.png" width="768" height="768" alt="Copper Patina finish" class="swatch-img"/>
             <div class="swatch-info">
               <div class="swatch-name">Copper Patina</div>
               <div class="swatch-desc">A warm, rich tone that develops character with age. Ideal for traditional and Mediterranean homes.</div>
             </div>
           </div>
           <div class="swatch-item">
-            <img src="images/finish_bronze.jpg" alt="Bronze finish" class="swatch-img"/>
+            <img src="images/finish_bronze.png" width="768" height="768" alt="Bronze finish" class="swatch-img"/>
             <div class="swatch-info">
               <div class="swatch-name">Bronze</div>
               <div class="swatch-desc">Subtle warmth with depth. The perfect balance between bold and refined.</div>
@@ -390,13 +390,13 @@
         <div class="fade-up">
           <div class="handles-title">Handle Styles</div>
           <div class="handles-grid">
-            <div class="handle-item"><img src="images/handle_a.jpg" alt="Handle A — Classic"/><span class="handle-name">Classic</span></div>
-            <div class="handle-item"><img src="images/handle_b.jpg" alt="Handle B — Scroll"/><span class="handle-name">Scroll</span></div>
-            <div class="handle-item"><img src="images/handle_c.jpg" alt="Handle C — Flush"/><span class="handle-name">Flush</span></div>
-            <div class="handle-item"><img src="images/handle_d.jpg" alt="Handle D — Modern"/><span class="handle-name">Modern</span></div>
-            <div class="handle-item"><img src="images/handle_e.jpg" alt="Handle E — Slim"/><span class="handle-name">Slim</span></div>
-            <div class="handle-item"><img src="images/handle_f.jpg" alt="Handle F — Curl"/><span class="handle-name">Curl</span></div>
-            <div class="handle-item"><img src="images/handle_g.jpg" alt="Handle G — Blade"/><span class="handle-name">Blade</span></div>
+            <div class="handle-item"><img src="images/handle_a.png" width="768" height="768" alt="Handle A — Classic"/><span class="handle-name">Classic</span></div>
+            <div class="handle-item"><img src="images/handle_b.png" width="768" height="768" alt="Handle B — Scroll"/><span class="handle-name">Scroll</span></div>
+            <div class="handle-item"><img src="images/handle_c.png" width="768" height="768" alt="Handle C — Flush"/><span class="handle-name">Flush</span></div>
+            <div class="handle-item"><img src="images/handle_d.png" width="768" height="768" alt="Handle D — Modern"/><span class="handle-name">Modern</span></div>
+            <div class="handle-item"><img src="images/handle_e.png" width="768" height="768" alt="Handle E — Slim"/><span class="handle-name">Slim</span></div>
+            <div class="handle-item"><img src="images/handle_f.png" width="768" height="768" alt="Handle F — Curl"/><span class="handle-name">Curl</span></div>
+            <div class="handle-item"><img src="images/handle_g.png" width="768" height="768" alt="Handle G — Blade"/><span class="handle-name">Blade</span></div>
           </div>
           <p class="handles-note">
             All handles available in any of our three finishes. Mix and match to create a truly bespoke entrance.
@@ -425,7 +425,7 @@
         <div class="price-card">
           <div class="price-card-tag">Entry Level</div>
           <div class="price-card-name">Single Door</div>
-          <div class="price-amount"><span>$</span>2,800</div>
+          <div class="price-amount"><span>$</span>3,400</div>
           <div class="price-period">Starting price · Custom quote available</div>
           <ul class="price-features">
             <li>Standard 38" × 96" dimension</li>
@@ -441,7 +441,7 @@
         <div class="price-card featured">
           <div class="price-card-tag">Most Popular</div>
           <div class="price-card-name">Double Door</div>
-          <div class="price-amount"><span>$</span>5,200</div>
+          <div class="price-amount"><span>$</span>5,600</div>
           <div class="price-period">Starting price · Custom quote available</div>
           <ul class="price-features">
             <li>Standard 74" × 96" dimension</li>
@@ -500,19 +500,19 @@
             <span class="calc-step-title">Choose Door Type</span>
           </div>
           <div class="calc-options">
-            <div class="calc-option selected" onclick="selectOption(this, 'type', 'single', 2800)">
+            <div class="calc-option selected" role="button" tabindex="0" aria-pressed="true" data-calc-group="type" data-calc-value="single" data-calc-price="3400">
               <div class="calc-option-icon">🚪</div>
               <div class="calc-option-label">Single Door</div>
               <div class="calc-option-sub">38" × 96"</div>
-              <div class="calc-option-price">from $2,800</div>
+              <div class="calc-option-price">from $3,400</div>
             </div>
-            <div class="calc-option" onclick="selectOption(this, 'type', 'double', 5200)">
+            <div class="calc-option" role="button" tabindex="0" aria-pressed="false" data-calc-group="type" data-calc-value="double" data-calc-price="5600">
               <div class="calc-option-icon">🚪🚪</div>
               <div class="calc-option-label">Double Door</div>
               <div class="calc-option-sub">74" × 96"</div>
-              <div class="calc-option-price">from $5,200</div>
+              <div class="calc-option-price">from $5,600</div>
             </div>
-            <div class="calc-option" onclick="selectOption(this, 'type', 'custom', 7500)">
+            <div class="calc-option" role="button" tabindex="0" aria-pressed="false" data-calc-group="type" data-calc-value="custom" data-calc-price="7500">
               <div class="calc-option-icon">✦</div>
               <div class="calc-option-label">Custom Build</div>
               <div class="calc-option-sub">Any dimension</div>
@@ -528,18 +528,18 @@
             <span class="calc-step-title">Select Finish</span>
           </div>
           <div class="calc-options">
-            <div class="calc-option selected" onclick="selectOption(this, 'finish', 'black', 0)">
-              <img src="images/finish_black.jpg" alt="Matte Black" class="calc-finish-img"/>
+            <div class="calc-option selected" role="button" tabindex="0" aria-pressed="true" data-calc-group="finish" data-calc-value="black" data-calc-price="0">
+              <img src="images/finish_black.png" width="768" height="768" alt="Matte Black" class="calc-finish-img"/>
               <div class="calc-option-label">Matte Black</div>
               <div class="calc-option-price">Included</div>
             </div>
-            <div class="calc-option" onclick="selectOption(this, 'finish', 'copper', 200)">
-              <img src="images/finish_copper.jpg" alt="Copper Patina" class="calc-finish-img"/>
+            <div class="calc-option" role="button" tabindex="0" aria-pressed="false" data-calc-group="finish" data-calc-value="copper" data-calc-price="200">
+              <img src="images/finish_copper.png" width="768" height="768" alt="Copper Patina" class="calc-finish-img"/>
               <div class="calc-option-label">Copper Patina</div>
               <div class="calc-option-price">+$200</div>
             </div>
-            <div class="calc-option" onclick="selectOption(this, 'finish', 'bronze', 150)">
-              <img src="images/finish_bronze.jpg" alt="Bronze" class="calc-finish-img"/>
+            <div class="calc-option" role="button" tabindex="0" aria-pressed="false" data-calc-group="finish" data-calc-value="bronze" data-calc-price="150">
+              <img src="images/finish_bronze.png" width="768" height="768" alt="Bronze" class="calc-finish-img"/>
               <div class="calc-option-label">Bronze</div>
               <div class="calc-option-price">+$150</div>
             </div>
@@ -553,38 +553,38 @@
             <span class="calc-step-title">Choose Handle Style</span>
           </div>
           <div class="calc-options calc-options--handles">
-            <div class="calc-option calc-option--handle selected" onclick="selectOption(this, 'handle', 'a', 0)">
-              <img src="images/handle_a.jpg" alt="Classic Handle"/>
+            <div class="calc-option calc-option--handle selected" role="button" tabindex="0" aria-pressed="true" data-calc-group="handle" data-calc-value="a" data-calc-price="0">
+              <img src="images/handle_a.png" width="768" height="768" alt="Classic Handle"/>
               <div class="calc-option-label">Classic</div>
               <div class="calc-option-price">Included</div>
             </div>
-            <div class="calc-option calc-option--handle" onclick="selectOption(this, 'handle', 'b', 0)">
-              <img src="images/handle_b.jpg" alt="Scroll Handle"/>
+            <div class="calc-option calc-option--handle" role="button" tabindex="0" aria-pressed="false" data-calc-group="handle" data-calc-value="b" data-calc-price="0">
+              <img src="images/handle_b.png" width="768" height="768" alt="Scroll Handle"/>
               <div class="calc-option-label">Scroll</div>
               <div class="calc-option-price">Included</div>
             </div>
-            <div class="calc-option calc-option--handle" onclick="selectOption(this, 'handle', 'c', 0)">
-              <img src="images/handle_c.jpg" alt="Flush Handle"/>
+            <div class="calc-option calc-option--handle" role="button" tabindex="0" aria-pressed="false" data-calc-group="handle" data-calc-value="c" data-calc-price="0">
+              <img src="images/handle_c.png" width="768" height="768" alt="Flush Handle"/>
               <div class="calc-option-label">Flush</div>
               <div class="calc-option-price">Included</div>
             </div>
-            <div class="calc-option calc-option--handle" onclick="selectOption(this, 'handle', 'd', 0)">
-              <img src="images/handle_d.jpg" alt="Modern Handle"/>
+            <div class="calc-option calc-option--handle" role="button" tabindex="0" aria-pressed="false" data-calc-group="handle" data-calc-value="d" data-calc-price="0">
+              <img src="images/handle_d.png" width="768" height="768" alt="Modern Handle"/>
               <div class="calc-option-label">Modern</div>
               <div class="calc-option-price">Included</div>
             </div>
-            <div class="calc-option calc-option--handle" onclick="selectOption(this, 'handle', 'e', 0)">
-              <img src="images/handle_e.jpg" alt="Slim Handle"/>
+            <div class="calc-option calc-option--handle" role="button" tabindex="0" aria-pressed="false" data-calc-group="handle" data-calc-value="e" data-calc-price="0">
+              <img src="images/handle_e.png" width="768" height="768" alt="Slim Handle"/>
               <div class="calc-option-label">Slim</div>
               <div class="calc-option-price">Included</div>
             </div>
-            <div class="calc-option calc-option--handle" onclick="selectOption(this, 'handle', 'f', 0)">
-              <img src="images/handle_f.jpg" alt="Curl Handle"/>
+            <div class="calc-option calc-option--handle" role="button" tabindex="0" aria-pressed="false" data-calc-group="handle" data-calc-value="f" data-calc-price="0">
+              <img src="images/handle_f.png" width="768" height="768" alt="Curl Handle"/>
               <div class="calc-option-label">Curl</div>
               <div class="calc-option-price">Included</div>
             </div>
-            <div class="calc-option calc-option--handle" onclick="selectOption(this, 'handle', 'g', 0)">
-              <img src="images/handle_g.jpg" alt="Blade Handle"/>
+            <div class="calc-option calc-option--handle" role="button" tabindex="0" aria-pressed="false" data-calc-group="handle" data-calc-price="0">
+              <img src="images/handle_g.png" width="768" height="768" alt="Blade Handle"/>
               <div class="calc-option-label">Blade</div>
               <div class="calc-option-price">Included</div>
             </div>
@@ -599,7 +599,7 @@
           </div>
           <div class="calc-addons">
             <label class="calc-addon">
-              <input type="checkbox" onchange="toggleAddon('transom', 450)" />
+              <input type="checkbox" data-addon="transom" data-addon-price="450" />
               <div class="calc-addon-body">
                 <div class="calc-addon-label">Transom Window</div>
                 <div class="calc-addon-desc">Glass panel above the door for extra light</div>
@@ -607,7 +607,7 @@
               <div class="calc-addon-price">+$450</div>
             </label>
             <label class="calc-addon">
-              <input type="checkbox" onchange="toggleAddon('sidelights', 600)" />
+              <input type="checkbox" data-addon="sidelights" data-addon-price="600" />
               <div class="calc-addon-body">
                 <div class="calc-addon-label">Sidelights (pair)</div>
                 <div class="calc-addon-desc">Two narrow glass panels flanking the door</div>
@@ -615,7 +615,7 @@
               <div class="calc-addon-price">+$600</div>
             </label>
             <label class="calc-addon">
-              <input type="checkbox" onchange="toggleAddon('ada', 150)" />
+              <input type="checkbox" data-addon="ada" data-addon-price="150" />
               <div class="calc-addon-body">
                 <div class="calc-addon-label">ADA Threshold</div>
                 <div class="calc-addon-desc">Accessibility compliant threshold upgrade</div>
@@ -623,7 +623,7 @@
               <div class="calc-addon-price">+$150</div>
             </label>
             <label class="calc-addon">
-              <input type="checkbox" onchange="toggleAddon('pivot', 300)" />
+              <input type="checkbox" data-addon="pivot" data-addon-price="300" />
               <div class="calc-addon-body">
                 <div class="calc-addon-label">Pivot Threshold</div>
                 <div class="calc-addon-desc">Modern pivot-style door threshold</div>
@@ -638,7 +638,7 @@
           <div class="calc-summary-inner">
             <div class="calc-summary-left">
               <div class="calc-summary-label">Estimated Starting Price</div>
-              <div class="calc-summary-price" id="calc-total">$2,800</div>
+              <div class="calc-summary-price" id="calc-total">$3,400</div>
               <div class="calc-summary-note">Final price confirmed after consultation. Deposit required to begin production. 6-week lead time.</div>
             </div>
             <a href="#contact" class="calc-cta">Request Exact Quote →</a>
@@ -665,42 +665,42 @@
 
         <div class="gallery-item">
           <div class="gallery-item-inner gallery-item-inner--tall">
-            <img src="images/img_1237.jpg" alt="Ornamental Scroll Double Door — Stone Home"/>
+            <img src="images/img_1237.jpg" width="900" height="1200" alt="Ornamental Scroll Double Door — Stone Home"/>
           </div>
           <div class="gallery-overlay"><span class="gallery-label">Oak Double · Texas Stone Home</span></div>
         </div>
 
         <div class="gallery-item">
           <div class="gallery-item-inner">
-            <img src="images/img_0081.jpg" alt="Classic Grid Double Iron Door"/>
+            <img src="images/img_0081.jpg" width="900" height="1200" alt="Classic Grid Double Iron Door"/>
           </div>
           <div class="gallery-overlay"><span class="gallery-label">Begonia Double · San Antonio</span></div>
         </div>
 
         <div class="gallery-item">
           <div class="gallery-item-inner">
-            <img src="images/img_0836.jpg" alt="Ornamental Circular Single Iron Door"/>
+            <img src="images/img_0836.jpg" width="900" height="1200" alt="Ornamental Circular Single Iron Door"/>
           </div>
           <div class="gallery-overlay"><span class="gallery-label">Cypress Single · Austin</span></div>
         </div>
 
         <div class="gallery-item">
           <div class="gallery-item-inner">
-            <img src="images/img_0466.jpg" alt="Double Iron Door with Transom on White Stucco"/>
+            <img src="images/img_0466.jpg" width="1200" height="900" alt="Double Iron Door with Transom on White Stucco"/>
           </div>
           <div class="gallery-overlay"><span class="gallery-label">Cherry Double · Houston</span></div>
         </div>
 
         <div class="gallery-item">
           <div class="gallery-item-inner">
-            <img src="images/img_0518.jpg" alt="Birch Single Iron Door with X-Pattern Glass"/>
+            <img src="images/img_0518.jpg" width="900" height="1200" alt="Birch Single Iron Door with X-Pattern Glass"/>
           </div>
           <div class="gallery-overlay"><span class="gallery-label">Birch Single · Round Rock</span></div>
         </div>
 
         <div class="gallery-item">
           <div class="gallery-item-inner gallery-item-inner--wide">
-            <img src="images/img_0464.jpg" alt="Full Exterior with Multiple Iron Doors — White Stucco Home"/>
+            <img src="images/img_0464.jpg" width="900" height="1200" alt="Full Exterior with Multiple Iron Doors — White Stucco Home"/>
           </div>
           <div class="gallery-overlay"><span class="gallery-label">Full Project · Multi-Door Estate</span></div>
         </div>
@@ -789,21 +789,21 @@
           <div class="form-row">
             <div class="form-group">
               <label for="fname">First Name</label>
-              <input type="text" id="fname" placeholder="John" autocomplete="given-name"/>
+              <input type="text" id="fname" placeholder="John" autocomplete="given-name" maxlength="80" required/>
             </div>
             <div class="form-group">
               <label for="lname">Last Name</label>
-              <input type="text" id="lname" placeholder="Smith" autocomplete="family-name"/>
+              <input type="text" id="lname" placeholder="Smith" autocomplete="family-name" maxlength="80"/>
             </div>
           </div>
           <div class="form-row">
             <div class="form-group">
               <label for="email">Email</label>
-              <input type="email" id="email" placeholder="john@email.com" autocomplete="email"/>
+              <input type="email" id="email" placeholder="john@email.com" autocomplete="email" maxlength="254" required/>
             </div>
             <div class="form-group">
               <label for="phone">Phone</label>
-              <input type="tel" id="phone" placeholder="(512) 000-0000" autocomplete="tel"/>
+              <input type="tel" id="phone" placeholder="(512) 000-0000" autocomplete="tel" maxlength="32"/>
             </div>
           </div>
           <div class="form-row">
@@ -832,10 +832,10 @@
           <div class="form-row form-row--single">
             <div class="form-group">
               <label for="message">Message</label>
-              <textarea id="message" placeholder="Tell us about your project — dimensions, style preferences, timeline…"></textarea>
+              <textarea id="message" placeholder="Tell us about your project — dimensions, style preferences, timeline…" maxlength="5000"></textarea>
             </div>
           </div>
-          <button class="form-submit" id="submitBtn" onclick="submitForm()">Send Inquiry →</button>
+          <button class="form-submit" id="submitBtn" data-action="submit-form" type="button">Send Inquiry →</button>
         </div>
 
       </div><!-- /contact-grid -->
@@ -929,6 +929,58 @@
         </div>
 
       </div><!-- /reviews-grid -->
+
+      <div class="review-submission fade-up">
+        <h3 class="review-submission-title">Share Your Experience</h3>
+        <p class="review-submission-intro">Have we worked with you? Tell us about your experience with Capitol Iron Doors.</p>
+        <p class="review-submission-note" id="review-form-note">Reviews are sent privately and reviewed before publication. If approved, we’ll show your review with the display name and optional city you provide. Your email, if supplied, is for follow-up only.</p>
+
+        <form id="reviewForm" class="review-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reviewDisplayName">Name to Display</label>
+              <input type="text" id="reviewDisplayName" maxlength="80" autocomplete="name" placeholder="Maria S." required/>
+            </div>
+            <div class="form-group">
+              <label for="reviewLocation">City (Optional)</label>
+              <input type="text" id="reviewLocation" maxlength="80" autocomplete="address-level2" placeholder="Austin, Texas"/>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reviewRating">Rating</label>
+              <select id="reviewRating" required>
+                <option value="">Select a rating…</option>
+                <option value="5">5 stars — Excellent</option>
+                <option value="4">4 stars — Very good</option>
+                <option value="3">3 stars — Good</option>
+                <option value="2">2 stars — Fair</option>
+                <option value="1">1 star — Poor</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="reviewEmail">Email (Optional, Private)</label>
+              <input type="email" id="reviewEmail" maxlength="254" autocomplete="email" placeholder="you@example.com"/>
+            </div>
+          </div>
+          <div class="form-row form-row--single">
+            <div class="form-group">
+              <label for="reviewText">Your Review</label>
+              <textarea id="reviewText" maxlength="2000" placeholder="Share your experience…" required></textarea>
+            </div>
+          </div>
+          <div class="review-consent">
+            <input type="checkbox" id="reviewConsent" required/>
+            <label for="reviewConsent">I give Capitol Iron Doors permission to publish this review with the display name and optional city above if it is approved.</label>
+          </div>
+          <div class="review-honeypot" aria-hidden="true">
+            <label for="reviewWebsite">Leave this field blank
+              <input type="text" id="reviewWebsite" autocomplete="off" tabindex="-1"/>
+            </label>
+          </div>
+          <button class="form-submit" id="reviewSubmitBtn" type="submit">Submit Review for Approval →</button>
+        </form>
+      </div>
     </div><!-- /section-inner -->
   </section>
 
@@ -939,7 +991,7 @@
   <footer>
     <div class="footer-inner">
       <div class="footer-brand">
-        <img src="images/logo_white.png" alt="Capitol Iron Doors" class="footer-logo-img"/>
+        <img src="images/logo_white.png" width="1114" height="1177" alt="Capitol Iron Doors" class="footer-logo-img"/>
         <p class="footer-desc">Handcrafted steel doors forged by Texas artisans. Every door is built to endure and designed to impress.</p>
         <div class="footer-social">
           <a href="https://www.instagram.com/capitolirondoors/" target="_blank" rel="noopener" class="social-btn" aria-label="Follow us on Instagram">
